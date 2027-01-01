@@ -1,5 +1,18 @@
 # OBS
 
+## System
+
+| | |
+|---|---|
+| OBS | 33.1.0 (Flatpak, Flathub stable) |
+| OBS plugins | Vertical Canvas 1.6.9 |
+| Laptop | Lenovo Legion 5 Pro 16ACH6H |
+| CPU | AMD Ryzen 7 5800H |
+| GPU | NVIDIA GeForce RTX 3060 Laptop, driver 620.85.02 |
+| RAM | 32 GB |
+| OS | Fedora Linux 45 (Workstation Edition), kernel 7.3.11 |
+| Desktop | GNOME 51.2, Wayland |
+
 ## Recording setups
 
 All profiles: 30 fps, NV12, Rec. 709, partial range. Audio is the mic only (MOTU M2), mono, 48 kHz, track 1. Files are named `YYYY-MM-DD hh-mm-ss`.
