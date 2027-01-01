@@ -1,0 +1,16 @@
+# Install (run from the folder containing this file):
+#   1. sudo dnf install v4l-utils
+#   2. sudo cp 99-logitech-webcam.rules /etc/udev/rules.d/
+#   3. sudo udevadm control --reload-rules
+#   4. Unplug the camera and plug it back in.
+#   5. Check the values:
+#      v4l2-ctl -d /dev/v4l/by-id/usb-046d_HD_Pro_Webcam_C920-video-index0 --list-ctrls
+# After that, the rules run on every boot and every time the camera is plugged in.
+# Repeat steps 2-4 after editing this file.
+
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="08e5", TEST=="power/control", ATTR{power/control}="on"
+
+# auto modes must be turned off first, otherwise the camera ignores the manual values
+ACTION=="add", SUBSYSTEM=="video4linux", ATTRS{idVendor}=="046d", ATTRS{idProduct}=="08e5", ATTR{index}=="0", \
+  RUN+="/usr/bin/v4l2-ctl -d $devnode -c auto_exposure=1 -c exposure_dynamic_framerate=0 -c white_balance_automatic=0 -c focus_automatic_continuous=0", \
+  RUN+="/usr/bin/v4l2-ctl -d $devnode -c brightness=128 -c contrast=128 -c saturation=128 -c gain=25 -c power_line_frequency=1 -c white_balance_temperature=3900 -c sharpness=100 -c backlight_compensation=0 -c exposure_time_absolute=156 -c focus_absolute=30 -c zoom_absolute=100"
