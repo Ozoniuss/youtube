@@ -30,7 +30,7 @@ Everything is in `C:\Users\Jamal Juan\Desktop\youtube`:
 youtube\
 ├── advent-of-code\
 │   ├── 2018\07\           raw footage, one folder per day
-│   ├── 2026\00, 07-12\
+│   ├── 2026\00, 11, 12\
 │   ├── contest-review\    raw footage
 │   ├── dryruns\           test recordings
 │   └── *.png, *.gif, ...  memes and images
@@ -67,4 +67,3 @@ In `youtube\scripts`. The marker scripts create a script that you then run in Re
 | `Generate Only New Transcripts.ps1` | same as v2, but skips clips that already have markers |
 | `transcript-to-markers.ps1` | convert a transcript to an EDL of timeline markers |
 | `split-video.ps1`, `split-folder.ps1` | split recordings into screen, camera and audio |
-
